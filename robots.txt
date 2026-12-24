@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://momatsas6-ui.github.io/charm/sitemap.xml
+Host: https://momatsas6-ui.github.io/charm/
