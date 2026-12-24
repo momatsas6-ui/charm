@@ -1,20 +1,20 @@
 (function(){
 const KEYS={products:'charm_products_v1',cart:'charm_cart_v1',wish:'charm_wish_v1',orders:'charm_orders_v1'};
 const seed=[
-{id:'belt-cognac',name:'کمربند کلاسیک عسلی',category:'کمربند',price:1890000,stock:14,color:'عسلی',width:'3.5',desc:'چرم گاوی full-grain، سگک مات، طول قابل تنظیم.',image:'https://images.unsplash.com/photo-1702374114952-22041fd8c880?auto=format&fit=crop&w=900&q=82'},
-{id:'belt-black',name:'کمربند مشکی مینیمال',category:'کمربند',price:1750000,stock:20,color:'مشکی',width:'3.2',desc:'چرم گاوی، لبه پرداخت‌شده، مناسب استفاده روزانه.',image:'https://images.unsplash.com/photo-1702374114952-22041fd8c880?auto=format&fit=crop&w=900&q=82'},
-{id:'bag-shoulder',name:'کیف دوشی مینیمال',category:'کیف',price:4290000,stock:8,color:'قهوه‌ای',width:'',desc:'یک محفظه اصلی، آستر کتان، بند قابل تنظیم.',image:'https://images.unsplash.com/photo-1575032617751-6ddec2089882?auto=format&fit=crop&w=900&q=82'},
-{id:'wallet-bi',name:'کیف پول دو لت',category:'کیف پول',price:1290000,stock:25,color:'عسلی',width:'',desc:'چندخانه کارت، فضای اسکناس، چرم نرم.',image:'https://images.unsplash.com/photo-1570549667552-8a73ebf96469?auto=format&fit=crop&w=900&q=82'},
-{id:'card-holder',name:'جاکارتی اسلیم',category:'اکسسوری',price:690000,stock:30,color:'مشکی',width:'',desc:'۴ تا ۶ کارت، فرم باریک برای جیب.',image:'https://images.unsplash.com/photo-1512415047789-055da07059ee?auto=format&fit=crop&w=900&q=82'},
+{id:'belt-cognac',name:'کمربند کلاسیک عسلی',category:'کمربند',price:1890000,stock:14,color:'عسلی',width:'3.5',desc:'چرم گاوی full-grain، سگک مات، طول قابل تنظیم.',image:'https://images.unsplash.com/photo-1664286074176-5206ee5dc878?auto=format&fit=crop&w=900&q=82'},
+{id:'belt-black',name:'کمربند مشکی مینیمال',category:'کمربند',price:1750000,stock:20,color:'مشکی',width:'3.2',desc:'چرم گاوی، لبه پرداخت‌شده، مناسب استفاده روزانه.',image:'https://images.unsplash.com/photo-1547586660-1fe046b943c6?auto=format&fit=crop&w=900&q=82'},
+{id:'bag-shoulder',name:'کیف دوشی مینیمال',category:'کیف',price:4290000,stock:8,color:'قهوه‌ای',width:'',desc:'یک محفظه اصلی، آستر کتان، بند قابل تنظیم.',image:'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=82'},
+{id:'wallet-bi',name:'کیف پول دو لت',category:'کیف پول',price:1290000,stock:25,color:'عسلی',width:'',desc:'چندخانه کارت، فضای اسکناس، چرم نرم.',image:'https://images.unsplash.com/photo-1531190260877-c8d11eb5afaf?auto=format&fit=crop&w=900&q=82'},
+{id:'card-holder',name:'جاکارتی اسلیم',category:'اکسسوری',price:690000,stock:30,color:'مشکی',width:'',desc:'۴ تا ۶ کارت، فرم باریک برای جیب.',image:'https://images.unsplash.com/photo-1485897790417-5bbfe0e37428?auto=format&fit=crop&w=900&q=82'},
 {id:'key-fob',name:'جاکلیدی حلقه‌ای',category:'اکسسوری',price:390000,stock:40,color:'عسلی',width:'',desc:'چرم ضخیم با حلقه فلزی.',image:'https://images.unsplash.com/photo-1675582090584-4ae9400f7326?auto=format&fit=crop&w=900&q=82'},
-{id:'gift-set',name:'ست هدیه کمربند و کیف پول',category:'ست هدیه',price:2890000,stock:10,color:'عسلی',width:'',desc:'ست هماهنگ با بسته‌بندی پارچه‌ای.',image:'https://images.unsplash.com/photo-1772652013409-f4626b2a8b25?auto=format&fit=crop&w=900&q=82'},
+{id:'gift-set',name:'ست هدیه کمربند و کیف پول',category:'ست هدیه',price:2890000,stock:10,color:'عسلی',width:'',desc:'ست هماهنگ با بسته‌بندی پارچه‌ای.',image:'https://images.unsplash.com/photo-1510783891783-80cda42ebfd2?auto=format&fit=crop&w=900&q=82'},
 {id:'belt-wide',name:'کمربند پهن کارگاهی',category:'کمربند',price:2100000,stock:9,color:'قهوه‌ای سوخته',width:'3.8',desc:'عرض بیشتر، دوخت زینی روی لبه‌ها.',image:'https://images.unsplash.com/photo-1702374114952-22041fd8c880?auto=format&fit=crop&w=900&q=82'}
 ];
 const $= (s,el=document)=>el.querySelector(s);
 const $$=(s,el=document)=>[...el.querySelectorAll(s)];
 const toman=n=>new Intl.NumberFormat('fa-IR').format(Math.round(n||0))+' تومان';
 const uid=()=>'p_'+Math.random().toString(36).slice(2,9);
-const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[ch]));
 function imageSrc(value){
   const raw=String(value||'').trim();
   if(/^data:image\/(?:jpeg|png|webp|gif);base64,/i.test(raw))return raw;
@@ -28,7 +28,13 @@ function products(){
   const defaults=new Map(seed.map(item=>[item.id,item]));let changed=false;
   list=list.filter(p=>p&&typeof p==='object').map(p=>{
     const fallback=defaults.get(p.id);
-    if(!p.image&&fallback?.image){changed=true;return Object.assign({},p,{image:fallback.image});}
+    if(fallback){
+      const next=Object.assign({},p);
+      if(!imageSrc(next.image)&&fallback.image){next.image=fallback.image;changed=true;}
+      // keep seed image for known sample products if still using old shared belt photo
+      if(fallback.image&&next.image&&next.image.indexOf('photo-1702374114952')>=0&&fallback.image.indexOf('photo-1702374114952')<0){next.image=fallback.image;changed=true;}
+      return next;
+    }
     return p;
   });
   if(changed)save(KEYS.products,list);
